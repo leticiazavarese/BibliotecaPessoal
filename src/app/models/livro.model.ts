@@ -6,4 +6,5 @@ export interface Livro{
     genero:Generolivros;
     anoPublicacao:number;
     autorId:number;
+    lido?:boolean;
 }

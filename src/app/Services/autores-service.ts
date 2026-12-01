@@ -60,10 +60,6 @@ export class AutoresService {
         return removida
     }
 
-  removerItem(id:number){
-    return this.dbService.itens.delete(id).then(()=>{
-      this.autoresSignal.update(itens=>itens.filter(item=>item.id!==id))
-    })
-  }
+  
   
 } 

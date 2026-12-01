@@ -30,6 +30,19 @@ export class CadastroLivro {
     anoPublicacao:new FormControl(0, Validators.required),
     autorId:new FormControl(0, Validators.required),
   })
+
+  // constructor(){
+  //     if(this.emEdicao){
+  //       this.livrosService.getItem(this.itemId).then(livro=>{
+  //         if(livro){
+  //           this.formitem.patchValue()}
+  //           else{
+  //             Swal.fire({icon:'error', title:'item não existe'});
+  //             this.router.navigate(['/']);
+  //           }
+  //       })
+  //     }
+  //   }
   
   salvar() {
     if (this.formitem.valid) {
@@ -71,11 +84,14 @@ export class CadastroLivro {
                 this.itemId,
                 this.formitem.value.titulo!,
                 this.formitem.value.anoPublicacao!,
+                this.formitem.value.genero!,
 
               ).then(() => {
                 Swal.fire({ icon: 'success', title: 'Item editado!' });
                 this.router.navigate(['/']);
               })
             }
+
+            
 }
 

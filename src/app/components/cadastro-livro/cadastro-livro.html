@@ -1,8 +1,8 @@
 
 @if (emEdicao) {
-  <h2>Editando jogo nº {{ itemId }}</h2>
+  <h2>Editando Livro nº {{ itemId }}</h2>
 } @else {
-  <h2>Novo jogo</h2>
+  <h2>Novo livro</h2>
 }
 
 <form [formGroup]="formitem" (ngSubmit)="salvar()">

@@ -1,6 +1,7 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import { Livro } from '../models/livro.model';
 import { DbService } from './db-service';
+import { Generolivros } from '../models/genero-livro.model';
 
 @Service()
 export class LivrosService {
@@ -17,7 +18,25 @@ export class LivrosService {
         });
     }
 
-    atualizarItem(id:number, titulo:string, anoPublicacao:number){
-        return this.dbService.itens.update(id,{nome:titulo,}).then(()=>this.dbService.livros.toArray()).then(livros=>this.livrosSignal.set(livros));
+     constructor(){
+    this.dbService.livros.toArray().then(livros=>{
+      this.livrosSignal.set(livros);
+    })
+  }
+
+    getItem(id:number){
+    return this.dbService.livros.get(id);
+  }
+
+    atualizarItem(id:number, titulo:string, anoPublicacao:number, genero: Generolivros){
+        return this.dbService.livros.update(id,{titulo:titulo, anoPublicacao:anoPublicacao, genero:genero},).then(()=>this.dbService.livros.toArray()).then(livros=>this.livrosSignal.set(livros));
     }
+
+    removerItem(id:number){
+    return this.dbService.livros.delete(id).then(()=>{
+      this.livrosSignal.update(itens=>itens.filter(item=>item.id!==id))
+    })
+  }
+
+
 }
