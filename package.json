@@ -17,7 +17,6 @@
     "@angular/forms": "^22.2.4",
     "@angular/platform-browser": "^22.2.4",
     "@angular/router": "^22.2.4",
-    "@sunilsolankiji/perfectui": "^3.1.1",
     "bootstrap": "^5.3.8",
     "bootstrap-icons": "^1.13.2",
     "dexie": "^4.4.7",
