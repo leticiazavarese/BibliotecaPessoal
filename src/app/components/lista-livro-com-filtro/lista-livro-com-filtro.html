@@ -1,0 +1,50 @@
+<h2>Lista de livros com filtro</h2>
+
+<div class="row mb-3">
+  <div class="col-md-4">
+    <label for="autor" class="form-label">Autor:</label>
+    <select id="autor" class="form-select" [value]="autorSelecionado" (change)="alterarAutor($event)">
+      <option value="">Todos os autores</option>
+      @for (autor of autoresService.autores(); track autor.id) {
+        <option [value]="autor.id">{{ autor.nome }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="col-md-4">
+    <label for="ano" class="form-label">Ano de publicação:</label>
+    <select id="ano" class="form-select" [value]="anoSelecionado" (change)="alterarAno($event)">
+      <option value="">Todos os anos</option>
+      @for (ano of anosPublicacao(); track ano) {
+        <option [value]="ano">{{ ano }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="col-md-4">
+    <label for="genero" class="form-label">Gênero:</label>
+    <select id="genero" class="form-select" [value]="generoSelecionado" (change)="alterarGenero($event)">
+      <option value="">Todos os gêneros</option>
+      @for (genero of generos; track genero) {
+        <option [value]="genero">{{ genero }}</option>
+      }
+    </select>
+  </div>
+</div>
+
+<div class="row">
+  @for (livro of livrosFiltrados(); track livro.id) {
+    <div class="col-md-4 mb-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{ livro.titulo }}</h5>
+          <p class="card-text mb-1">Autor: {{ nomeAutor(livro.autorId) }}</p>
+          <p class="card-text mb-1">Gênero: {{ livro.genero }}</p>
+          <p class="card-text mb-1">Ano: {{ livro.anoPublicacao }}</p>
+        </div>
+      </div>
+    </div>
+  } @empty {
+    <p>Nenhum livro encontrado com esses filtros.</p>
+  }
+</div>
