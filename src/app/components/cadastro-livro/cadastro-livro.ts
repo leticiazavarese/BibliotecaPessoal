@@ -6,6 +6,7 @@ import { Generolivros } from '../../models/genero-livro.model';
 import { Livro } from '../../models/livro.model';
 import Swal from 'sweetalert2';
 import { AutoresService } from '../../Services/autores-service';
+import { PuiToastrService } from '@sunilsolankiji/perfectui/toastr';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -18,6 +19,7 @@ export class CadastroLivro {
   private autoresService=inject(AutoresService);
   private router=inject(Router);
   private route=inject(ActivatedRoute);
+  private toastr=inject(PuiToastrService);
 
   protected readonly status=Object.values(Generolivros);
 
@@ -31,18 +33,18 @@ export class CadastroLivro {
     autorId:new FormControl(0, Validators.required),
   })
 
-  // constructor(){
-  //     if(this.emEdicao){
-  //       this.livrosService.getItem(this.itemId).then(livro=>{
-  //         if(livro){
-  //           this.formitem.patchValue()}
-  //           else{
-  //             Swal.fire({icon:'error', title:'item não existe'});
-  //             this.router.navigate(['/']);
-  //           }
-  //       })
-  //     }
-  //   }
+   constructor(){
+    if(this.emEdicao){
+      this.livrosService.getItem(this.itemId).then(item=>{
+        if(item){
+          this.formitem.patchValue(item);}
+          else{
+            this.toastr.error('Item não existe.', 'Erro');
+            this.router.navigate(['/']);
+          }
+      })
+    }
+  }
   
   salvar() {
     if (this.formitem.valid) {
@@ -71,9 +73,9 @@ export class CadastroLivro {
                 denyButtonText: `Não salvar`
               }).then((result) => {
                 if (result.isConfirmed) {
-                  this.livrosService.addLivro(novoLivro).then(() => {Swal.fire("Cadastrado com sucesso! ", "", "success");});
+                  this.livrosService.addLivro(novoLivro).then(() =>  this.toastr.success('Livro cadastrado.', 'Sucesso!'));
                 }
-                else if (result.isDenied) Swal.fire("A desenvolvedora não foi salva", "", "info");
+                else if (result.isDenied) this.toastr.error('Não foi possível cadastrar.', 'Erro');
               });
               this.formitem.reset();
               this.router.navigate(['/']);
@@ -87,7 +89,7 @@ export class CadastroLivro {
                 this.formitem.value.genero!,
 
               ).then(() => {
-                Swal.fire({ icon: 'success', title: 'Item editado!' });
+                this.toastr.success('Livro editado.', 'Concluído');
                 this.router.navigate(['/']);
               })
             }

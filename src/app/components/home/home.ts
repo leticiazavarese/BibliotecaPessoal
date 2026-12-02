@@ -3,6 +3,7 @@ import { AutoresService } from '../../Services/autores-service';
 import { Component, inject } from '@angular/core';
 import { Autor } from '../../models/item.model';
 import Swal from 'sweetalert2';
+import { PuiToastrService } from '@sunilsolankiji/perfectui/toastr';
 
 @Component({
   selector: 'app-home',
@@ -12,6 +13,7 @@ import Swal from 'sweetalert2';
 })
 export class Home {
   autoresService=inject(AutoresService);
+  private toastr=inject(PuiToastrService);
 
   TituloSistema='Biblioteca pessoal de livros';
 
@@ -19,17 +21,10 @@ export class Home {
     const resultadoDelete =   await this.autoresService.remover2(item.id!)
     
     if (resultadoDelete) {
-      Swal.fire({ 
-        icon:"success",
-        title: 'Autor '+item.nome+' removido com sucesso!<br>' 
-      })
+      this.toastr.success('Autor removido.', 'Sucesso!');
     }
     else {
-       Swal.fire({ 
-        icon:"warning",
-        title: 'Erro ao remover autor '+item.nome+'<br>' ,
-        text:' essa ação nao pode ser realizada',
-      })
+      this.toastr.error('Não foi possível excluir o autor.', 'Erro!');
     }
     
   }

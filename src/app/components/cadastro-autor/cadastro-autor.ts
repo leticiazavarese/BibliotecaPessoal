@@ -4,6 +4,7 @@ import { AutoresService } from '../../Services/autores-service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Autor } from '../../models/item.model';
 import Swal from 'sweetalert2';
+import { PuiToastrService } from '@sunilsolankiji/perfectui/toastr';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -13,6 +14,7 @@ import Swal from 'sweetalert2';
 })
 export class CadastroAutor {
   private autorService=inject(AutoresService);
+  private toastr=inject(PuiToastrService);
   private router=inject(Router);
   private route=inject(ActivatedRoute);
 
@@ -31,7 +33,7 @@ export class CadastroAutor {
         if(item){
           this.formItem.patchValue(item);}
           else{
-            Swal.fire({icon:'error', title:'item não existe'});
+            this.toastr.error('Item não existe.', 'Erro');
             this.router.navigate(['/']);
           }
       })
@@ -55,9 +57,9 @@ export class CadastroAutor {
           denyButtonText: `Não salvar`
         }).then((result) => {
           if (result.isConfirmed) {
-            this.autorService.addItem(novoItem).then(() => {Swal.fire("Cadastrado com sucesso! ", "", "success");});
+            this.autorService.addItem(novoItem).then(() => this.toastr.success('Autor cadastrado.', 'Sucesso'));
           }
-          else if (result.isDenied) Swal.fire("O autor não foi salvo", "", "info");
+          else if (result.isDenied) this.toastr.error('Não foi possível cadastrar.', 'Erro');
         });
         this.formItem.reset();
         this.router.navigate(['/']);
@@ -79,7 +81,7 @@ export class CadastroAutor {
       this.formItem.value.nacionalidade!,
       this.formItem.value.anodeNascimento!,
     ).then(() => {
-      Swal.fire({ icon: 'success', title: 'Item editado!' });
+      this.toastr.success('Autor editado.', 'Concluído');
       this.router.navigate(['/']);
     })
   }
